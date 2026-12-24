@@ -1,65 +1,46 @@
-# PuGo Games — pugogames.com
+# PuGo Games: pugogames.com
 
-Static marketing and legal site for **PuGo Games**, served from GitHub Pages
-on the custom domain in `CNAME`.
+Static site for **PuGo Games**, served from GitHub Pages on the domain in `CNAME`.
+No build step and no dependencies: push to the default branch and it is live.
 
 ## Pages
 
-| Path        | Purpose                                                        |
-|-------------|----------------------------------------------------------------|
-| `/`         | Studio homepage — hero, Zing Blast! showcase, about, contact |
-| `/privacy/` | Privacy Policy (linked from the Google Play listing and in-game) |
-| `/terms/`   | Terms of Service (linked from the in-game settings panel)        |
+| Path              | What it is                                                        |
+|-------------------|-------------------------------------------------------------------|
+| `/`               | Home: the five games, the studio, contact                         |
+| `/privacy/`       | Privacy Policy (linked from Google Play and in-game)              |
+| `/terms/`         | Terms of Service (linked from the in-game settings)               |
+| `/data-deletion/` | Data deletion instructions                                        |
 
-The Play Console listing and the game's Settings → More Settings panel both point
-at `/privacy/` and `/terms/`, so those two URLs must not change.
+Google Play and the games point at the last three, so those addresses must not change.
+`app-ads.txt` must stay at the root: AdMob reads `pugogames.com/app-ads.txt`.
 
 ## Files
 
 ```
-index.html              homepage
-privacy/index.html      privacy policy   (legal copy — edit text only)
-terms/index.html        terms of service (legal copy — edit text only)
-style.css               all styling for every page
-site.js                 sticky nav, mobile menu, scroll reveal (progressive)
-CNAME                   custom domain for GitHub Pages
-
-pugo-wordmark.png       white PuGo Games wordmark  (dark backgrounds)
-pugo-wordmark-ink.png   deep violet wordmark       (light backgrounds)
-zing-blast-logo.png     Zing Blast! game logo
-zing-blast-icon.png     app icon, 512×512
-pugo-icon.png           PuGo Games favicon, 512×512 (white mark on violet)
-shot-1..4.png           gameplay screenshots, caption bars cropped off
+index.html      home page
+style.css       all styling
+site.js         header colour while scrolling; the site works without it
+fonts/          Lilita One (titles) and Onest (text), both SIL Open Font License
+images/<game>/  store art for each game: icon, logo, characters, screenshots
+images/share.jpg  picture shown when the link is shared
 ```
 
-`pugo-logo.png`, `pugo-logos.png`, `slide-block-jam-icon.png`, `sbj-logo.png` and
-`sbj-icon.png` are full-resolution or superseded originals. They are no longer
-referenced by any page and can be removed if you want a leaner repo.
+## Games
 
-## Notes
+| Game          | Package                          |
+|---------------|----------------------------------|
+| Curve Bullet  | `com.pugogames.curvebullet`      |
+| Snake In      | `com.pugogames.snakein`          |
+| Trash Grinder | `com.pugogames.trashgrinder`     |
+| Zing Blast!   | `com.pugogames.slideblockjam`    |
+| Blade Drop    | `com.pugogames.bladedrop`        |
 
-- No build step, no dependencies. Push to the default branch and GitHub Pages
-  serves it as-is.
-- `site.js` is purely progressive: with JavaScript disabled every section is
-  still fully visible and every link still works.
-- Fonts (Baloo 2, Manrope) load from Google Fonts.
-- The Google Play button points at
-  `play.google.com/store/apps/details?id=com.pugogames.slideblockjam`. The game
-  went live in production on 21 August 2026, so that link resolves.
-- `app-ads.txt` must stay at the repository root. AdMob verifies app ownership by
-  fetching `pugogames.com/app-ads.txt`, so moving or deleting it breaks
-  verification and ad serving.
+Each game owns a colour: its key in the hero, its section, and the header while you
+scroll through that section. The colours are listed at the top of `style.css`; the
+header colours are the `data-bar` values in `index.html`.
 
 ## Editing the legal pages
 
-Both legal pages keep their content inside a single `<div class="legal-wrap">`.
-Edit only the text inside that block; the surrounding header, hero and footer are
-shared markup and should stay in sync with `index.html`.
-
-The page title and "Last Updated" line are written once inside `.legal-wrap` and
-repeated in the `.legal-hero` block at the top. `style.css` hides the copy inside
-`.legal-wrap`, so if you change the date, change it in **both** places.
-
----
-
-© 2026 PuGo Games
+The legal text sits inside `<div class="legal-wrap">`. Edit the words only. If you add or
+rename a numbered heading, update the list in `<nav class="toc">` above it too.

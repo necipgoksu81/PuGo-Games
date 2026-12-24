@@ -1,63 +1,19 @@
-/* PuGo Games — small progressive enhancements.
-   Nothing here is required for the page to work. */
+/* PuGo Games. Small extras only: the page works without this file. */
 (function () {
   'use strict';
 
-  /* sticky nav shadow */
-  var nav = document.querySelector('.site-nav');
-  if (nav) {
-    var onScroll = function () {
-      nav.classList.toggle('is-stuck', window.scrollY > 8);
+  /* the header takes the colour of the band underneath it */
+  var top = document.querySelector('.top');
+  var bands = [].slice.call(document.querySelectorAll('[data-bar]'));
+  if (top && bands.length) {
+    var paint = function () {
+      var y = top.offsetHeight / 2, now = bands[0];
+      bands.forEach(function (b) { if (b.getBoundingClientRect().top <= y) now = b; }); /* later and deeper wins */
+      top.style.backgroundColor = now.dataset.bar;
+      top.classList.toggle('light', now.dataset.tone === 'light');
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    paint();
+    addEventListener('scroll', paint, { passive: true });
+    addEventListener('resize', paint);
   }
-
-  /* mobile menu */
-  var toggle = document.querySelector('.nav-toggle');
-  var links = document.getElementById('nav-links');
-  if (toggle && links) {
-    var setOpen = function (open) {
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      links.classList.toggle('open', open);
-    };
-    toggle.addEventListener('click', function () {
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-    });
-    links.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') setOpen(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setOpen(false);
-    });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 760) setOpen(false);
-    });
-  }
-
-  /* reveal on scroll */
-  var targets = document.querySelectorAll('.reveal');
-  if (!targets.length) return;
-
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !('IntersectionObserver' in window)) {
-    Array.prototype.forEach.call(targets, function (el) { el.classList.add('in'); });
-    return;
-  }
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('in');
-      io.unobserve(entry.target);
-    });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-
-  Array.prototype.forEach.call(targets, function (el) { io.observe(el); });
-
-  /* emniyet agi: observer herhangi bir sebeple tetiklenmezse
-     icerik gizli kalmasin */
-  setTimeout(function () {
-    Array.prototype.forEach.call(targets, function (el) { el.classList.add('in'); });
-  }, 2500);
 })();

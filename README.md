@@ -24,6 +24,8 @@ site.js         header colour while scrolling; the site works without it
 fonts/          Lilita One (titles) and Onest (text), both SIL Open Font License
 images/<game>/  store art for each game: icon, logo, characters, screenshots
 images/share.jpg  picture shown when the link is shared
+pugo-banner.jpg   Push And Go! banner in the studio section. After replacing it, raise the
+                  number in `pugo-banner.jpg?v=2` in index.html so browsers fetch the new one
 ```
 
 ## Games
